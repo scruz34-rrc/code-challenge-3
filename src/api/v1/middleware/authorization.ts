@@ -2,7 +2,7 @@
 import { Request, Response, NextFunction } from "express";
 
 // Internal module imports
-import { AuthorizationOptions } from "../models/authorizationOptions";
+import { AuthorizationOptions } from "../models/interfaces";
 import { MiddlewareFunction } from "../types/expressTypes";
 import { AuthorizationError } from "../errors/errors";
 
