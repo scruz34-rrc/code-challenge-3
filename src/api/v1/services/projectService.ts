@@ -1,5 +1,4 @@
 import { Project } from "../models/interfaces";
-import { RepositoryError } from "../errors/errors";
 
 const projects: Project[] = [
     {
@@ -28,3 +27,22 @@ const projects: Project[] = [
     }
 ];
 
+export class ProjectService {
+    getAllProjects(): Project[] {
+        return [...projects];
+    }
+
+    createProject(name: string, status: string): Project {
+        const newId = Math.max(...projects.map((p) => p.id), 0) + 1;
+        const newProject: Project = {
+            id: newId,
+            name,
+            status,
+            createdAt: new Date().toISOString(),
+        };
+        projects.push(newProject);
+        return newProject;
+    }
+}
+
+export const projectService = new ProjectService();
