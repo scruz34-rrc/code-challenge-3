@@ -3,9 +3,10 @@ import { projectService } from "../services/projectService";
 import { HTTP_STATUS } from "../../../constants/httpConstants";
 
 const successResponse = (data: any, message?: string, count?: number) => {
-    const response: any = { data };
+    const response: any = {};
     if (message) response.message = message;
     if (count !== undefined) response.count = count;
+    response.data = data;
     return response;
 };
 
